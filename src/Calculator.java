@@ -1,8 +1,24 @@
-// Not implemented yet — I will implement it later after the first tests
+// Half implemented  —  will be implemented part after part while testing
 
 public class Calculator {
 
     public int calculate(String expression) {
-        return 0;
+        //removing spaces:
+        expression = expression.replace(" ","");
+
+        //first we're gonna handle the addition option:
+        if(expression.contains("+")){
+            //separating the string into the numbers we need to sum by the sign +
+            String[] parts = expression.split("\\+");
+            int sum = 0;
+            for (String part : parts){
+                // converting the parts to Integers and summing it
+                sum += Integer.parseInt(part);
+            }
+            return sum;
+        }
+        // if there is an operation we didn't implement yet,
+        // we want to know about it instead of getting a wrong result
+        throw new UnsupportedOperationException("Operation not supported yet");
     }
 }

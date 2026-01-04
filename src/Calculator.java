@@ -38,6 +38,20 @@ public class Calculator {
             return result;
         }
 
+        //then we're gonna handle the division option:
+        if (expression.contains("/")){
+            String[] parts = expression.split("/");
+            int result = Integer.parseInt(parts[0]);
+            for (int i=1; i<parts.length; i++){
+                int value = Integer.parseInt(parts[i]);
+                if(value==0){
+                    throw new ArithmeticException("Division by zero");
+                }
+                result /=value;
+            }
+            return result;
+        }
+
         // if there is an operation we didn't implement yet,
         // we want to know about it instead of getting a wrong result
         throw new UnsupportedOperationException("Operation not supported yet");

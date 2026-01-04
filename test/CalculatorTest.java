@@ -65,7 +65,15 @@ public class CalculatorTest {
     @Test
     public void testSpecificDivision2() {
         Calculator calc = new Calculator();
-        int result = calc.calculate("1/1/2");
-        assertEquals(0.5, result);
+        int result = calc.calculate("2/1/2");
+        assertEquals(1, result);
     }
+
+    //now wer'e gonna test devision with 0:
+    @Test(expected = ArithmeticException.class)
+    public void testDivisionByZeroThrowsException(){
+        Calculator calc = new Calculator();
+        calc.calculate("1/0");
+    }
+
 }

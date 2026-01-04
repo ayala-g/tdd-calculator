@@ -76,4 +76,11 @@ public class CalculatorTest {
         calc.calculate("1/0");
     }
 
+    //now wer'e gonna  test operator precedence: * before +:
+    @Test
+    public void testPrecedenceMultiplicationBeforeAddition(){
+        Calculator calc = new Calculator();
+        int result = calc.calculate("1+2*3");
+        assertEquals(7,result);
+    }
 }

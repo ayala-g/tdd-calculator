@@ -17,6 +17,17 @@ public class Calculator {
             }
             return sum;
         }
+
+        //then we're gonna handle the subtraction option:
+        if (expression.contains("-")) {
+            String[] parts = expression.split("\\-");
+            int result = Integer.parseInt(parts[0]);
+            for (int i=1; i<parts.length; i++){
+                result -= Integer.parseInt(parts[i]);
+            }
+            return result;
+        }
+
         // if there is an operation we didn't implement yet,
         // we want to know about it instead of getting a wrong result
         throw new UnsupportedOperationException("Operation not supported yet");

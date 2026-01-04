@@ -28,6 +28,16 @@ public class Calculator {
             return result;
         }
 
+        //then we're gonna handle the multiplication option:
+        if (expression.contains("*")){
+            String [] parts =expression.split("\\*");
+            int result = 1;
+            for (String part :parts){
+                result *= Integer.parseInt(part);
+            }
+            return result;
+        }
+
         // if there is an operation we didn't implement yet,
         // we want to know about it instead of getting a wrong result
         throw new UnsupportedOperationException("Operation not supported yet");

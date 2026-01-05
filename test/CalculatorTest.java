@@ -83,4 +83,21 @@ public class CalculatorTest {
         int result = calc.calculate("1+2*3");
         assertEquals(7,result);
     }
+
+    // now wer'e gonna test that whitespace is ignored
+    @Test
+    public void testWhitespaceIsIgnored() {
+        Calculator calc = new Calculator();
+        int result = calc.calculate(" 1  - 2  + 3 ");
+        assertEquals(2, result);
+    }
+
+    // now wer'e gonna test mixed operations with precedence (* and / before + and -)
+    @Test
+    public void testMixedOperationsWithPrecedence() {
+        Calculator calc = new Calculator();
+        int result = calc.calculate("10-2*3+4/2");
+        assertEquals(6, result);
+    }
+
 }

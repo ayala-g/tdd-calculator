@@ -1,59 +1,103 @@
-// Half implemented  —  will be implemented part after part while testing
+import java.util.ArrayList;
+import java.util.List;
 
 public class Calculator {
 
+    private boolean isOperator(char ch) {
+        return ch == '+' || ch == '-' || ch == '*' || ch == '/';
+    }
+
+
     public int calculate(String expression) {
-        //removing spaces:
-        expression = expression.replace(" ","");
 
-        //first we're gonna handle the addition option:
-        if(expression.contains("+")){
-            //separating the string into the numbers we need to sum by the sign +
-            String[] parts = expression.split("\\+");
-            int sum = 0;
-            for (String part : parts){
-                // converting the parts to Integers and summing it
-                sum += Integer.parseInt(part);
-            }
-            return sum;
+        if (expression == null) {
+            throw new IllegalArgumentException("Expression is null");
+        }
+        if (expression.isEmpty()) {
+            throw new IllegalArgumentException("Expression is empty");
         }
 
-        //then we're gonna handle the subtraction option:
-        if (expression.contains("-")) {
-            String[] parts = expression.split("\\-");
-            int result = Integer.parseInt(parts[0]);
-            for (int i=1; i<parts.length; i++){
-                result -= Integer.parseInt(parts[i]);
-            }
-            return result;
-        }
+        // removing all whitespace (spaces, tabs, etc.)
+        expression = expression.replaceAll("\\s+", "");
 
-        //then we're gonna handle the multiplication option:
-        if (expression.contains("*")){
-            String [] parts =expression.split("\\*");
-            int result = 1;
-            for (String part :parts){
-                result *= Integer.parseInt(part);
-            }
-            return result;
-        }
+        //seperating the expression into numbers and operators:
+        List<Integer> numbers = new ArrayList<>();
+        List<Character> operators = new ArrayList<>();
 
-        //then we're gonna handle the division option:
-        if (expression.contains("/")){
-            String[] parts = expression.split("/");
-            int result = Integer.parseInt(parts[0]);
-            for (int i=1; i<parts.length; i++){
-                int value = Integer.parseInt(parts[i]);
-                if(value==0){
-                    throw new ArithmeticException("Division by zero");
+        StringBuilder currentNumber = new StringBuilder();
+
+        for (int i = 0; i < expression.length(); i++) {
+            char ch = expression.charAt(i);
+            if (Character.isDigit(ch)) {
+                // Building the current number (can be more than one digit)
+                currentNumber.append(ch);
+            } else if (isOperator(ch)) {
+                // there must be a number before an operator
+                if (currentNumber.length() == 0) {
+                    throw new IllegalArgumentException("Invalid expression: operator is without number");
                 }
-                result /=value;
+                numbers.add(Integer.parseInt(currentNumber.toString()));
+                currentNumber.setLength(0);
+                operators.add(ch);
+            } else {
+                // Any other invalid character
+                throw new IllegalArgumentException("Invalid character in expression: " + ch);
             }
-            return result;
+        }
+        // Adding the last number in the expression
+        if (currentNumber.length() == 0) {
+            throw new IllegalArgumentException("Expression cannot end with an operator");
+        }
+        numbers.add(Integer.parseInt(currentNumber.toString()));
+
+
+        //Handling * and / first from left to right
+        int index = 0;
+        while (index < operators.size()) {
+            char op = operators.get(index);
+            if (op == '*' || op == '/') {
+                int left = numbers.get(index);
+                int right = numbers.get(index + 1);
+
+                int partialResult;
+                if (op == '*') {
+                    partialResult = left * right;
+                } else { // '/'
+                    if (right == 0) {
+                        throw new ArithmeticException("Division by zero");
+                    }
+                    partialResult = left / right;
+                }
+
+                // Replace left and right with the result of the operation
+                numbers.set(index, partialResult);
+                numbers.remove(index + 1);
+                operators.remove(index);
+
+            } else {
+                index++;
+            }
         }
 
-        // if there is an operation we didn't implement yet,
-        // we want to know about it instead of getting a wrong result
-        throw new UnsupportedOperationException("Operation not supported yet");
+        //Now handling - and +  from left to right
+        int result = numbers.get(0);
+        for (int i = 0; i < operators.size(); i++) {
+            char op = operators.get(i);
+            int right = numbers.get(i + 1);
+
+            if (op == '+') {
+                result += right;
+            } else if (op == '-') {
+                result -= right;
+            } else {
+                throw new UnsupportedOperationException("Unknown operator: " + op);
+            }
+        }
+        return result;
     }
 }
+
+
+
+
+

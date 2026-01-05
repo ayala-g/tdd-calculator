@@ -3,6 +3,7 @@ import java.util.List;
 
 public class Calculator {
 
+    // Calculator implemented using TDD: tests first, then implementation
     private boolean isOperator(char ch) {
         return ch == '+' || ch == '-' || ch == '*' || ch == '/';
     }
